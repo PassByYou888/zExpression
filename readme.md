@@ -2,6 +2,7 @@
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
+---
 
 ## 技术体系解释：
 - 在编译原理的技术体系中，凡是处理文本化的代码前，都需要做一次预处理，其中我们常说的语法，语法糖，都是一种预处理程序
@@ -9,10 +10,12 @@
 - 申明：在预处理代码中，申明部分，叫做申明树，申明树又依赖于词法顺序预处理，因为对词法预处理是一种简化手段
 - 句法：在经过了申明预处理以后，是对代码表达式的单行逻辑操作进行处理，这一步叫句法，取为zExpression句法编译器是我从曾经撰写的编译器中特意剥离出来的解决方案，它可以独立出来分发和使用，可以实用数字化预处理，图形图像，科学计算等等领域，也可以作为学习提高自己的手段
 
-
+---
 
 ## 核心思路
 - 实现zExpression采用的是对等复杂化原则，面向解决编译器问题而编写，复杂度相比于常规程序会高许多，因为解决了最终问题，代码在命名和堆结构上也看不出漏洞，所以它是成熟句法解释器方案
+
+---
 
 ## zExpression特点
 - 完整的单步原子化操作
@@ -27,6 +30,8 @@
 - 在编译以后，能形成原子化op代码，可以通过stream高速载入并运行，不限制cpu类型
 - OP代码框架可以轻松译码成ARMv7 ARMx64 x64 x86等平台的机器码
 - 矩阵和向量表达式支持
+
+---
 
 ## 平台支持，test with Delphi 10.3 update 2 and FPC 3.0.4
 
@@ -44,6 +49,8 @@
 - Raspberry Pi 3 Debian linux armv7 desktop,only fpc 3.0.4,test passed.
 - wince(arm eabi hard flaot),windows 10 IOT,only fpc 3.3.1,test passed.
 
+---
+
 ## CPU架构支持，test with Delphi 10.3 update 2 and FPC 3.0.4
 
 - MIPS(fpc-little endian), soft float, test pass on QEMU 
@@ -55,6 +62,7 @@
 - ARM(fpc-arm32-eabi,hard float):ARMV6,ARMV6K,ARMV6T2,ARMV6Z,ARMV6M,ARMV7,ARMV7A,ARMV7R,ARMV7M,ARMV7EM
 - ARM(fpc-arm64-eabi,hard float):ARMV8，aarch64
 
+---
 
 ## 更新日志
 
@@ -197,12 +205,21 @@ by.qq600585
 
 ---
 
+## 项目依赖关系
+
+- 构建与运行所需的工具链、第三方组件与模型等依赖见上文对应章节。
+- 相关仓库与项目：[zCloud](https://github.com/PassByYou888/zCloud)。
+
+---
+
 ## 技术体系构成
 
 按项目源码文件归类：
 
 - 脚本引擎与 Pascal VM 体系（S08）
 - 基础库体系（S01）
+
+---
 
 ## 代码量统计
 
@@ -225,3 +242,9 @@ by.qq600585
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥368（$51.89）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥793（$112）
 - GPT（GPT-6.2 Sol）：约 ¥793（$112）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
