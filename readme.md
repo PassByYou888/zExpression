@@ -46,9 +46,9 @@
 
 - MIPS(fpc-little endian), soft float, test pass on QEMU 
 - intel X86(fpc-x86), soft float
-- intel X86(delphi+fpc), hard float,80386,PENTIUM,PENTIUM2,PENTIUM3,PENTIUM4,PENTIUMM,COREI,COREAVX,COREAVX2
+- x86 (Delphi + FPC), hard float
 - intel X64(fpc-x86_64), soft float
-- intel X64(delphi+fpc), hard float,ATHLON64,COREI,COREAVX,COREAVX2
+- x86-64 (Delphi + FPC), hard float
 - ARM(fpc-arm32-eabi,soft float):ARMV3,ARMV4,ARMV4T,ARMV5,ARMV5T,ARMV5TE,ARMV5TEJ
 - ARM(fpc-arm32-eabi,hard float):ARMV6,ARMV6K,ARMV6T2,ARMV6Z,ARMV6M,ARMV7,ARMV7A,ARMV7R,ARMV7M,ARMV7EM
 - ARM(fpc-arm64-eabi,hard float):ARMV8，aarch64
@@ -193,3 +193,19 @@ RunOp 变更为 RunOpC() // 后缀加C表示指针类型的回调
 by.qq600585
 2017-6
 
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 脚本引擎与 Pascal VM 体系（S08）
+- 基础库体系（S01）
+
+## 代码量统计
+
+- 代码行（非空、非注释）：85,657 行
+- 物理行：103,391 行
+- 代码文件：69 个
+- 语言构成：Pascal 85,210 行（99.5%）；ASM 415 行（0.5%）；Shell/Bat/PS 32 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
