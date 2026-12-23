@@ -11,6 +11,9 @@ uses
   Interfaces, Forms, ExpressionInspectorMain;
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
+  Application.Title := 'zExpression Inspector';
   Application.Initialize;
   Application.CreateForm(TExpressionInspectorForm, ExpressionInspectorForm);
   Application.Run;

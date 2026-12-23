@@ -1,12 +1,20 @@
 unit NonLinearFlowStudioMain;
+{
+  zExpression Non-Linear Flow Studio - Lazarus/FPC LCL demo.
+
+  Every control and every piece of layout lives in NonLinearFlowStudioMain.lfm
+  so the form can be opened and edited in the Lazarus Form Designer.  This unit
+  only wires behavior and data; it never creates controls or positions them in
+  code.
+}
 {$mode delphi}
 {$H+}
 
 interface
 
 uses
-  SysUtils, Classes, Variants, Types, Graphics, Controls, Forms, StdCtrls,
-  ExtCtrls, ComCtrls, LCLType, Dialogs,
+  SysUtils, Classes, Variants, Graphics, Controls, Forms, StdCtrls, ExtCtrls,
+  ComCtrls,
   Z.Core, Z.Notify, Z.Status, Z.Parsing, Z.OpCode, Z.Expression,
   Z.Expression.Sequence;
 
@@ -26,7 +34,7 @@ type
   end;
 
   TFlowStudioForm = class(TForm)
-  private
+  published
     PanelHeader: TPanel;
     LblTitle: TLabel;
     LblSubtitle: TLabel;
@@ -45,23 +53,24 @@ type
     TimerPulse: TTimer;
     TimerStart: TTimer;
     TimerSmoke: TTimer;
-    FSeq: TExpression_Sequence;
-    FFinished: Boolean;
-    procedure BuildUI;
-    procedure SetSampleScript;
-    procedure AppendLog(const S: string);
+
+    procedure DoFormCreate(Sender: TObject);
     procedure DoRun(Sender: TObject);
     procedure DoReset(Sender: TObject);
     procedure DoPulse(Sender: TObject);
     procedure DoStartTimer(Sender: TObject);
     procedure DoSmokeTimer(Sender: TObject);
+  private
+    FSeq: TExpression_Sequence;
+    FFinished: Boolean;
+    procedure SetSampleScript;
+    procedure AppendLog(const S: string);
     procedure DoCreateRunTime(Sender: TExpression_Sequence;
       NewRunTime: TExpression_Sequence_RunTime);
     procedure DoStep(Sender: TExpression_Sequence;
       Current_Step: TExpression_Sequence_RunTime);
     procedure DoDone(Sender: TExpression_Sequence);
   public
-    constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
   end;
 
@@ -69,6 +78,8 @@ var
   FlowStudioForm: TFlowStudioForm;
 
 implementation
+
+{$R *.lfm}
 
 function TFlowStudioRuntime.op_Stage(Sender: TOpCustomRunTime;
   OP_RT_Data: POpRTData; OP_Code: TOpCode; var OP_Param: TOpParam): Variant;
@@ -115,19 +126,10 @@ begin
   Reg_Code_OpM('Done', op_Done);
 end;
 
-constructor TFlowStudioForm.Create(AOwner: TComponent);
+procedure TFlowStudioForm.DoFormCreate(Sender: TObject);
 begin
-  inherited Create(AOwner);
-  Caption := 'zExpression Non-Linear Flow Studio';
-  Width := 1160;
-  Height := 740;
-  Position := poScreenCenter;
-  Color := RGBToColor(243, 245, 249);
-  Font.Name := 'Segoe UI';
-  Font.Size := 10;
   FSeq := nil;
   FFinished := True;
-  BuildUI;
   SetSampleScript;
   if (ParamStr(1) = '--auto-run') or (ParamStr(1) = '--ui-smoke') then
     TimerStart.Enabled := True;
@@ -139,146 +141,6 @@ destructor TFlowStudioForm.Destroy;
 begin
   FSeq.Free;
   inherited Destroy;
-end;
-
-procedure TFlowStudioForm.BuildUI;
-begin
-  PanelHeader := TPanel.Create(Self);
-  PanelHeader.Parent := Self;
-  PanelHeader.Align := alTop;
-  PanelHeader.Height := 82;
-  PanelHeader.BevelOuter := bvNone;
-  PanelHeader.Color := RGBToColor(20, 34, 58);
-  PanelHeader.ParentBackground := False;
-
-  LblTitle := TLabel.Create(Self);
-  LblTitle.Parent := PanelHeader;
-  LblTitle.Left := 24;
-  LblTitle.Top := 14;
-  LblTitle.Caption := 'zExpression Non-Linear Flow Studio';
-  LblTitle.Font.Name := 'Segoe UI';
-  LblTitle.Font.Size := 20;
-  LblTitle.Font.Style := [fsBold];
-  LblTitle.Font.Color := clWhite;
-
-  LblSubtitle := TLabel.Create(Self);
-  LblSubtitle.Parent := PanelHeader;
-  LblSubtitle.Left := 26;
-  LblSubtitle.Top := 50;
-  LblSubtitle.Caption := 'TExpression_Sequence - pause with Do_Begin - resume from the main-loop Progress callback';
-  LblSubtitle.Font.Color := RGBToColor(178, 198, 228);
-
-  PanelMain := TPanel.Create(Self);
-  PanelMain.Parent := Self;
-  PanelMain.Align := alClient;
-  PanelMain.BevelOuter := bvNone;
-  PanelMain.Color := RGBToColor(243, 245, 249);
-  PanelMain.ParentBackground := False;
-
-  PanelLeft := TPanel.Create(Self);
-  PanelLeft.Parent := PanelMain;
-  PanelLeft.Align := alLeft;
-  PanelLeft.Width := 470;
-  PanelLeft.BevelOuter := bvNone;
-  PanelLeft.Color := RGBToColor(243, 245, 249);
-  PanelLeft.ParentBackground := False;
-  PanelLeft.BorderSpacing.Around := 14;
-
-  LblScript := TLabel.Create(Self);
-  LblScript.Parent := PanelLeft;
-  LblScript.Align := alTop;
-  LblScript.Height := 26;
-  LblScript.Caption := 'WORKFLOW SCRIPT (expression per line)';
-  LblScript.Font.Style := [fsBold];
-  LblScript.Font.Color := RGBToColor(52, 73, 107);
-
-  PanelButtons := TPanel.Create(Self);
-  PanelButtons.Parent := PanelLeft;
-  PanelButtons.Align := alBottom;
-  PanelButtons.Height := 50;
-  PanelButtons.BevelOuter := bvNone;
-  PanelButtons.Color := RGBToColor(243, 245, 249);
-  PanelButtons.ParentBackground := False;
-
-  BtnRun := TButton.Create(Self);
-  BtnRun.Parent := PanelButtons;
-  BtnRun.Left := 0;
-  BtnRun.Top := 10;
-  BtnRun.Width := 150;
-  BtnRun.Height := 34;
-  BtnRun.Caption := 'Run workflow';
-  BtnRun.Font.Style := [fsBold];
-  BtnRun.OnClick := DoRun;
-
-  BtnReset := TButton.Create(Self);
-  BtnReset.Parent := PanelButtons;
-  BtnReset.Left := 162;
-  BtnReset.Top := 10;
-  BtnReset.Width := 140;
-  BtnReset.Height := 34;
-  BtnReset.Caption := 'Reset sample';
-  BtnReset.OnClick := DoReset;
-
-  MemoScript := TMemo.Create(Self);
-  MemoScript.Parent := PanelLeft;
-  MemoScript.Align := alClient;
-  MemoScript.Font.Name := 'Consolas';
-  MemoScript.Font.Size := 11;
-  MemoScript.ScrollBars := ssBoth;
-  MemoScript.Color := clWhite;
-
-  PanelRight := TPanel.Create(Self);
-  PanelRight.Parent := PanelMain;
-  PanelRight.Align := alClient;
-  PanelRight.BevelOuter := bvNone;
-  PanelRight.Color := RGBToColor(243, 245, 249);
-  PanelRight.ParentBackground := False;
-  PanelRight.BorderSpacing.Around := 14;
-
-  LblLog := TLabel.Create(Self);
-  LblLog.Parent := PanelRight;
-  LblLog.Align := alTop;
-  LblLog.Height := 26;
-  LblLog.Caption := 'MAIN-LOOP EXECUTION LOG';
-  LblLog.Font.Style := [fsBold];
-  LblLog.Font.Color := RGBToColor(52, 73, 107);
-
-  ProgressBar := TProgressBar.Create(Self);
-  ProgressBar.Parent := PanelRight;
-  ProgressBar.Align := alBottom;
-  ProgressBar.Height := 18;
-  ProgressBar.Min := 0;
-  ProgressBar.Max := 100;
-  ProgressBar.Position := 0;
-
-  MemoLog := TMemo.Create(Self);
-  MemoLog.Parent := PanelRight;
-  MemoLog.Align := alClient;
-  MemoLog.Font.Name := 'Consolas';
-  MemoLog.Font.Size := 11;
-  MemoLog.ScrollBars := ssBoth;
-  MemoLog.ReadOnly := True;
-  MemoLog.Color := RGBToColor(252, 253, 255);
-
-  StatusBar := TStatusBar.Create(Self);
-  StatusBar.Parent := Self;
-  StatusBar.SimplePanel := True;
-  StatusBar.SimpleText := 'Idle - click Run workflow to start the non-linear sequence.';
-
-  TimerPulse := TTimer.Create(Self);
-  TimerPulse.Interval := 30;
-  TimerPulse.Enabled := False;
-  TimerPulse.OnTimer := DoPulse;
-
-  TimerStart := TTimer.Create(Self);
-  TimerStart.Interval := 350;
-  TimerStart.Enabled := False;
-  TimerStart.OnTimer := DoStartTimer;
-
-  TimerSmoke := TTimer.Create(Self);
-  TimerSmoke.Interval := 2400;
-  TimerSmoke.Enabled := False;
-  TimerSmoke.OnTimer := DoSmokeTimer;
 end;
 
 procedure TFlowStudioForm.SetSampleScript;

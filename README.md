@@ -111,9 +111,9 @@ flowchart LR
 - `demos/_01_BasicEvaluator`：控制台演示基础算术、括号、幂、`div` / `mod`、三角/幂/夹取/条件函数与字符串拼接。
 - `demos/_02_CustomRuntime`：控制台演示派生 `TOpCustomRunTime`、注册宿主变量与领域函数、变量更新后缓存表达式重算。
 - `demos/_03_VectorMatrix`：控制台演示 `EvaluateExpressionVector` 与 `EvaluateExpressionMatrix`，输出 8 个向量结果与 4×4 矩阵。
-- `demos/_04_ExpressionInspector`：Lazarus LCL 界面，左侧样例表达式列表，右侧表达式编辑、求值结果与内置函数目录，支持 `--ui-smoke` 自检退出。
+- `demos/_04_ExpressionInspector`：Lazarus LCL 界面，窗体由 `ExpressionInspectorMain.lfm` 设计器文件与 `.pas` 成对承载（可在 Lazarus Form Designer 直接打开修改），左侧样例表达式列表，右侧表达式编辑、求值结果与内置函数目录，支持 `--ui-smoke` 自检退出。
 - `demos/_05_SequenceAutomation`：控制台演示多行序列脚本、`Stage` / `Delay` / `Done` 自定义处理器、`Do_Begin` 挂起与主循环 `Post_Progress` 恢复。
-- `demos/_06_NonLinearFlowStudio`：Lazarus LCL 界面，展示序列脚本编辑、运行日志与进度条，由主循环定时器推进 `Progress`，支持 `--auto-run` 与 `--ui-smoke`。
+- `demos/_06_NonLinearFlowStudio`：Lazarus LCL 界面，窗体由 `NonLinearFlowStudioMain.lfm` 设计器文件与 `.pas` 成对承载（可在 Lazarus Form Designer 直接打开修改），展示序列脚本编辑、运行日志与进度条，由主循环定时器推进 `Progress`，支持 `--auto-run` 与 `--ui-smoke`。
 - `demos/_07_AsyncCallbackPool`：控制台演示 `TOpCode_NonLinear_Pool.Post_Execute_M`、表达式内 `Yield` 挂起、主循环调度恢复与完成回调校验。
 - `demos/_08_ThreadedWorkers`：控制台演示 6 个后台线程并发求值，通过 `TThreadPost` 把结果投递回主循环回调并逐项校验。
 - `demos/delphi/_90_DelphiCompatibility`：Delphi 兼容演示，验证基础求值、自定义运行时、向量求值与序列主循环恢复。
@@ -123,6 +123,7 @@ flowchart LR
 - **运行期依赖**：仅依赖 Object Pascal RTL 与 `src/` 内随仓库携带的单元闭包，不需要外部服务、数据库或动态库。
 - **源码来源**：`src/` 取自 Z 系当前 `Z.Expression` / `Z.Expression.Sequence` / `Z.OpCode` 表达式体系及所需支撑闭包；不包含旧版 `lib/`、`samples/`、`tools/` 历史内容。
 - **工具链**：以 Lazarus + FPC 为主，工程文件由 Pascal Make 统一生成；Delphi 工程仅保留一个轻量兼容性验证演示。
+- **界面设计**：两个 LCL 演示全部采用 `.lfm` 文本设计器窗体 + `.pas` 成对结构，控件、锚定布局与事件绑定都保存在 `.lfm` 中；`.pas` 只处理行为与数据，不在代码中创建控件或写死坐标，可直接在 Lazarus Form Designer 接手修改。
 - **第三方归属**：详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## 代码与验证统计
@@ -135,7 +136,7 @@ flowchart LR
 
 ## 项目状态与边界
 
-- **已实测**：Windows x64 下全部演示与控制台程序编译通过；控制台演示 01、02、03、05、07、08 与自测运行结果符合预期；LCL 演示 04、06 可启动界面并完成真实求值/流程运行；Delphi 兼容演示编译并运行输出 `OK`。
+- **已实测**：Windows x64 下全部演示与控制台程序编译通过；控制台演示 01、02、03、05、07、08 与自测运行结果符合预期；LCL 演示 04、06 的 `.lfm` 设计器窗体可启动、完成真实求值/流程运行，并验证了缩小窗口后的锚定布局；Delphi 兼容演示编译并运行输出 `OK`。
 - **表达式能力边界**：这是表达式与 OpCode 运行时，不是完整的 Pascal 编译器；支持数学、字符串、条件、位运算与宿主注册函数，但不等同于任意 Object Pascal 语句。
 - **流程边界**：`TExpression_Sequence` 的暂停恢复由宿主主循环驱动，仓库提供主循环 `Progress`、回调池与线程投递示例，不内置特定 GUI 框架或调度器。
 - **平台边界**：Linux 与 macOS 未在本轮重建中验证；`src/` 与工程文件保持跨平台 Pascal 写法，但采用前请自行在目标平台编译验证。
