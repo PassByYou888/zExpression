@@ -1,0 +1,44 @@
+# zExpression
+
+> Dynamic expression and non-linear flow engine for Object Pascal (Lazarus/FPC primary, Delphi compatible). MIT License.
+
+## Start here
+- README (Chinese): README.md
+- README (English): README_en.md
+- License: LICENSE
+- Third-party notices: THIRD_PARTY_NOTICES.md
+- Project map: pmmake.pms
+
+## Source layout
+- src/Z.Expression.pas: expression evaluator and public EvaluateExpressionValue / EvaluateExpressionVector / EvaluateExpressionMatrix helpers
+- src/Z.Expression.Sequence.pas: TExpression_Sequence multi-line flow runtime with pause/resume and Progress
+- src/Z.OpCode.pas: opcode runtime, TOpCustomRunTime, non-linear opcodes, TOpCode_NonLinear_Pool
+- src/Z.Parsing.pas: expression lexer and syntax parser
+- src/Z.Core.pas: core RTTL helpers, TThreadPost, collections and timing utilities
+
+## Demos
+- demos/_01_BasicEvaluator: console arithmetic and built-in functions
+- demos/_02_CustomRuntime: custom host variables and functions via TOpCustomRunTime.RegOpM
+- demos/_03_VectorMatrix: vector and matrix evaluation
+- demos/_04_ExpressionInspector: Lazarus LCL expression inspector GUI
+- demos/_05_SequenceAutomation: console sequence script with Stage/Delay/Done and main-loop resume
+- demos/_06_NonLinearFlowStudio: Lazarus LCL non-linear flow studio GUI
+- demos/_07_AsyncCallbackPool: non-linear callback pool with Yield and scheduler resume
+- demos/_08_ThreadedWorkers: worker threads evaluating expressions and posting results to main loop
+- demos/delphi/_90_DelphiCompatibility: Delphi compatibility demo
+
+## Build and test
+- Regenerate projects: pmmake pmmake.pms
+- Build all: pmmake pmmake.pms --build --mode=Release
+- Self-test: bin/zExpressionSelfTest.exe (39 assertions)
+- Verified on Windows x64 with FPC 3.2.2 and Delphi 37; Linux and macOS not tested in this rebuild.
+
+## Key APIs
+- EvaluateExpressionValue(Expr): Variant
+- EvaluateExpressionValue(UsedCache: Boolean; Expr): Variant
+- EvaluateExpressionValue(Expr, Runtime: TOpCustomRunTime): Variant
+- EvaluateExpressionVector(Expr): TExpressionValueVector
+- EvaluateExpressionMatrix(W, H, Expr): TExpressionValueMatrix
+- TOpCustomRunTime.RegOpM(Name, Handler)
+- TExpression_Sequence.Extract_Code / Check_Syntax / Run / Progress
+- TOpCode_NonLinear_Pool.Post_Execute_M / Process
