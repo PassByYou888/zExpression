@@ -1,0 +1,24 @@
+# Build outputs
+bin/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.dcu
+*.dcpil
+*.dsk
+*.rsm
+*.map
+*.ppu
+*.o
+*.a
+*.or
+*.compiled
+*.lps
+*.res
+*.dproj.local
+*.identcache
+*.stat
+*.skincfg
+backup/

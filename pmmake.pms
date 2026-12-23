@@ -1,0 +1,94 @@
+// zExpression 2.0 project map.
+// Regenerate project files: pmmake.exe pmmake.pms
+// Build all: pmmake.exe pmmake.pms --build --mode=Release
+
+defaults begin
+  unitpath    = 'src', 'demos\common';
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = on;
+  platforms   = win64;
+  output      = 'bin';
+end
+
+project Demo01BasicEvaluator begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_01_BasicEvaluator\_01_BasicEvaluator.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo01';
+end
+
+project Demo02CustomRuntime begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_02_CustomRuntime\_02_CustomRuntime.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo02';
+end
+
+project Demo03VectorMatrix begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_03_VectorMatrix\_03_VectorMatrix.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo03';
+end
+
+project Demo04ExpressionInspector begin
+  kind     = lcl;
+  apptype  = gui;
+  source   = 'demos\_04_ExpressionInspector\ExpressionInspector.lpr';
+  unit     = 'demos\_04_ExpressionInspector\ExpressionInspectorMain.pas',
+             'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo04';
+end
+
+project Demo05SequenceAutomation begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_05_SequenceAutomation\_05_SequenceAutomation.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo05';
+end
+
+project Demo06NonLinearFlowStudio begin
+  kind     = lcl;
+  apptype  = gui;
+  source   = 'demos\_06_NonLinearFlowStudio\NonLinearFlowStudio.lpr';
+  unit     = 'demos\_06_NonLinearFlowStudio\NonLinearFlowStudioMain.pas';
+  intdir   = '..\..\build\units\demo06';
+end
+
+project Demo07AsyncCallbackPool begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_07_AsyncCallbackPool\_07_AsyncCallbackPool.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo07';
+end
+
+project Demo08ThreadedWorkers begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\_08_ThreadedWorkers\_08_ThreadedWorkers.lpr';
+  unit     = 'demos\common\ExpressionDemo.Kit.pas';
+  intdir   = '..\..\build\units\demo08';
+end
+
+project DelphiCompatibility begin
+  kind     = console;
+  apptype  = console;
+  source   = 'demos\delphi\_90_DelphiCompatibility\_90_DelphiCompatibility.dpr';
+  output   = 'bin\delphi';
+  intdir   = '..\..\build\units\delphi90';
+end
+
+project SelfTestFPC begin
+  kind     = console;
+  apptype  = console;
+  source   = 'tests\zExpressionSelfTest.lpr';
+  intdir   = '..\build\units\selftest';
+end
