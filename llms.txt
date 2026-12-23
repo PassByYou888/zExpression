@@ -20,12 +20,16 @@
 - demos/_01_BasicEvaluator: console arithmetic and built-in functions
 - demos/_02_CustomRuntime: custom host variables and functions via TOpCustomRunTime.RegOpM
 - demos/_03_VectorMatrix: vector and matrix evaluation
-- demos/_04_ExpressionInspector: Lazarus LCL expression inspector GUI
+- demos/_04_ExpressionInspector: Lazarus LCL expression inspector GUI; form designer files ExpressionInspectorMain.lfm + ExpressionInspectorMain.pas
 - demos/_05_SequenceAutomation: console sequence script with Stage/Delay/Done and main-loop resume
-- demos/_06_NonLinearFlowStudio: Lazarus LCL non-linear flow studio GUI
+- demos/_06_NonLinearFlowStudio: Lazarus LCL non-linear flow studio GUI; form designer files NonLinearFlowStudioMain.lfm + NonLinearFlowStudioMain.pas
 - demos/_07_AsyncCallbackPool: non-linear callback pool with Yield and scheduler resume
 - demos/_08_ThreadedWorkers: worker threads evaluating expressions and posting results to main loop
 - demos/delphi/_90_DelphiCompatibility: Delphi compatibility demo
+
+## UI conventions
+- Both Lazarus LCL demo layouts live in text `.lfm` designer forms paired with `.pas` units; controls, anchors and event bindings are designer-owned and editable in the Lazarus Form Designer.
+- `.pas` code contains behavior and data binding only; it does not create controls or assign layout coordinates in code.
 
 ## Build and test
 - Regenerate projects: pmmake pmmake.pms

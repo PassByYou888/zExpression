@@ -1,0 +1,243 @@
+object FlowStudioForm: TFlowStudioForm
+  Left = 0
+  Top = 0
+  Width = 1160
+  Height = 740
+  Caption = 'zExpression Non-Linear Flow Studio'
+  ClientHeight = 714
+  ClientWidth = 1160
+  Color = 16381427
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 980
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = DoFormCreate
+  PixelsPerInch = 96
+  TextHeight = 22
+  object PanelHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1160
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 3809812
+    ParentBackground = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 24
+      Top = 12
+      Width = 660
+      Height = 36
+      Caption = 'zExpression Non-Linear Flow Studio'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWhite
+      Font.Height = -28
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LblSubtitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 1108
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'TExpression_Sequence · pause with Do_Begin · resume from the main-loop Progress callback'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = 14993074
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object PanelMain: TPanel
+    Left = 0
+    Top = 88
+    Width = 1160
+    Height = 600
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 14
+    Color = 16381427
+    ParentBackground = False
+    TabOrder = 1
+    object PanelLeft: TPanel
+      Left = 14
+      Top = 14
+      Width = 460
+      Height = 572
+      Align = alLeft
+      BevelOuter = bvNone
+      BorderSpacing.Right = 14
+      Color = 16381427
+      ParentBackground = False
+      TabOrder = 0
+      object LblScript: TLabel
+        Left = 0
+        Top = 0
+        Width = 460
+        Height = 28
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'WORKFLOW SCRIPT (expression per line)'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object MemoScript: TMemo
+        Left = 0
+        Top = 30
+        Width = 460
+        Height = 474
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -18
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+      object PanelButtons: TPanel
+        Left = 0
+        Top = 518
+        Width = 460
+        Height = 54
+        Anchors = [akLeft, akRight, akBottom]
+        BevelOuter = bvNone
+        Color = 16381427
+        ParentBackground = False
+        TabOrder = 1
+        object BtnRun: TButton
+          Left = 0
+          Top = 10
+          Width = 150
+          Height = 36
+          Caption = 'Run workflow'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+          OnClick = DoRun
+          TabOrder = 0
+        end
+        object BtnReset: TButton
+          Left = 162
+          Top = 10
+          Width = 140
+          Height = 36
+          Caption = 'Reset sample'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = []
+          ParentFont = False
+          OnClick = DoReset
+          TabOrder = 1
+        end
+      end
+    end
+    object PanelRight: TPanel
+      Left = 488
+      Top = 14
+      Width = 658
+      Height = 572
+      Align = alClient
+      BevelOuter = bvNone
+      BorderSpacing.Left = 14
+      Color = 16381427
+      ParentBackground = False
+      TabOrder = 1
+      object LblLog: TLabel
+        Left = 14
+        Top = 0
+        Width = 644
+        Height = 28
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'MAIN-LOOP EXECUTION LOG'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object MemoLog: TMemo
+        Left = 14
+        Top = 30
+        Width = 644
+        Height = 500
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Color = 16776700
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -18
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+      object ProgressBar: TProgressBar
+        Left = 14
+        Top = 542
+        Width = 644
+        Height = 22
+        Anchors = [akLeft, akRight, akBottom]
+        Max = 100
+        Min = 0
+        Position = 0
+        TabOrder = 1
+      end
+    end
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Top = 688
+    Width = 1160
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+    SimpleText = 'Idle - click Run workflow to start the non-linear sequence.'
+  end
+  object TimerPulse: TTimer
+    Interval = 30
+    Enabled = False
+    OnTimer = DoPulse
+    Left = 24
+    Top = 696
+  end
+  object TimerStart: TTimer
+    Interval = 350
+    Enabled = False
+    OnTimer = DoStartTimer
+    Left = 56
+    Top = 696
+  end
+  object TimerSmoke: TTimer
+    Interval = 2400
+    Enabled = False
+    OnTimer = DoSmokeTimer
+    Left = 88
+    Top = 696
+  end
+end

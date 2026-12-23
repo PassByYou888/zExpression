@@ -87,6 +87,9 @@
             </Unit>
             <Unit>
                 <Filename Value="NonLinearFlowStudioMain.pas"/>
+                <ComponentName Value="FlowStudioForm"/>
+                <HasResources Value="True"/>
+                <ResourceBaseClass Value="Form"/>
                 <IsPartOfProject Value="True"/>
             </Unit>
         </Units>

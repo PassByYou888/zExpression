@@ -1,0 +1,298 @@
+object ExpressionInspectorForm: TExpressionInspectorForm
+  Left = 0
+  Top = 0
+  Width = 1120
+  Height = 760
+  Caption = 'zExpression Inspector'
+  ClientHeight = 734
+  ClientWidth = 1120
+  Color = 16381427
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 920
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = DoFormCreate
+  PixelsPerInch = 96
+  TextHeight = 22
+  object PanelHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1120
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 4335385
+    ParentBackground = False
+    TabOrder = 0
+    object LblTitle: TLabel
+      Left = 24
+      Top = 12
+      Width = 480
+      Height = 36
+      Caption = 'zExpression Inspector'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWhite
+      Font.Height = -28
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LblSubtitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 1068
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'Dynamic expression parser · OpCode evaluator · built-in and custom functions'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = 14993074
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object PanelBody: TPanel
+    Left = 0
+    Top = 88
+    Width = 1120
+    Height = 620
+    Align = alClient
+    BevelOuter = bvNone
+    BorderSpacing.Around = 14
+    Color = 16381427
+    ParentBackground = False
+    TabOrder = 1
+    object PanelLeft: TPanel
+      Left = 14
+      Top = 14
+      Width = 270
+      Height = 592
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 16381427
+      ParentBackground = False
+      TabOrder = 0
+      object LblSamples: TLabel
+        Left = 0
+        Top = 0
+        Width = 270
+        Height = 28
+        Align = alTop
+        AutoSize = False
+        Caption = 'SAMPLE EXPRESSIONS'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object ListSamples: TListBox
+        Left = 0
+        Top = 28
+        Width = 270
+        Height = 564
+        Align = alClient
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        OnClick = DoSampleClick
+        TabOrder = 0
+      end
+    end
+    object PanelRight: TPanel
+      Left = 298
+      Top = 14
+      Width = 808
+      Height = 592
+      Align = alClient
+      BevelOuter = bvNone
+      BorderSpacing.Left = 14
+      Color = 16381427
+      ParentBackground = False
+      TabOrder = 1
+      object LblExpr: TLabel
+        Left = 14
+        Top = 0
+        Width = 794
+        Height = 26
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'EXPRESSION'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object MemoExpr: TMemo
+        Left = 14
+        Top = 28
+        Width = 794
+        Height = 86
+        Anchors = [akLeft, akTop, akRight]
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -18
+        Font.Name = 'Consolas'
+        Font.Style = []
+        Lines.Strings = (
+          'Sin(PI / 2) * 10 + Sqrt(144) + Max(3, 9, 4)')
+        ParentFont = False
+        ScrollBars = ssBoth
+        TabOrder = 0
+      end
+      object PanelActions: TPanel
+        Left = 14
+        Top = 124
+        Width = 794
+        Height = 48
+        Anchors = [akLeft, akTop, akRight]
+        BevelOuter = bvNone
+        Color = 16381427
+        ParentBackground = False
+        TabOrder = 1
+        object BtnEvaluate: TButton
+          Left = 0
+          Top = 6
+          Width = 132
+          Height = 36
+          Caption = 'Evaluate'
+          Default = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = [fsBold]
+          ParentFont = False
+          OnClick = DoEvaluate
+          TabOrder = 0
+        end
+        object BtnClear: TButton
+          Left = 144
+          Top = 6
+          Width = 104
+          Height = 36
+          Caption = 'Clear'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = []
+          ParentFont = False
+          OnClick = DoClear
+          TabOrder = 1
+        end
+        object LblHint: TLabel
+          Left = 264
+          Top = 13
+          Width = 530
+          Height = 24
+          Anchors = [akLeft, akTop, akRight]
+          AutoSize = False
+          Caption = 'Edit the formula and press Enter / Evaluate'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = 9402216
+          Font.Height = -16
+          Font.Name = 'Microsoft YaHei UI'
+          Font.Style = []
+          ParentFont = False
+        end
+      end
+      object LblResult: TLabel
+        Left = 14
+        Top = 180
+        Width = 794
+        Height = 26
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'EVALUATION RESULT'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object MemoResult: TMemo
+        Left = 14
+        Top = 208
+        Width = 794
+        Height = 180
+        Anchors = [akLeft, akTop, akRight]
+        Color = 16776700
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -18
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 2
+      end
+      object LblFunctions: TLabel
+        Left = 14
+        Top = 396
+        Width = 794
+        Height = 26
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'BUILT-IN FUNCTION CATALOG (sample)'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = 7031092
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+      end
+      object MemoFunctions: TMemo
+        Left = 14
+        Top = 424
+        Width = 794
+        Height = 168
+        Anchors = [akLeft, akTop, akRight, akBottom]
+        Color = 16776700
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssBoth
+        TabOrder = 3
+      end
+    end
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Top = 708
+    Width = 1120
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+    SimpleText = 'Ready'
+  end
+  object TimerSmoke: TTimer
+    Interval = 1200
+    Enabled = False
+    OnTimer = DoSmokeTimer
+    Left = 24
+    Top = 724
+  end
+end
