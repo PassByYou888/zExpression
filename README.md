@@ -2,7 +2,6 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/zexpression.html](https://zpascal.net/capability/zexpression.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zExpression/issues)
 
-
 > 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 **一个基于 Object Pascal 的动态表达式与非线性流程引擎，内置词法/语法解析、OpCode 运行时、向量与矩阵求值、序列脚本以及异步回调池，支持 Lazarus/FPC 与 Delphi，MIT 许可证。**
