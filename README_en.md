@@ -1,6 +1,8 @@
 # zExpression
 
-> English version: [README_en.md](README_en.md) | Chinese version: [README.md](README.md)
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/zexpression.html](https://zpascal.net/capability/zexpression.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zExpression/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
 
 **A dynamic expression and non-linear flow engine for Object Pascal, with a lexer/parser, OpCode runtime, vector and matrix evaluation, sequence scripts and async callback pool, compatible with Lazarus/FPC and Delphi, MIT licensed.**
 
