@@ -1,6 +1,6 @@
 # zExpression
 
-> English version: [README_en.md](README_en.md) | 中文版：[README.md](README.md)
+> English version: [README_en.md](README_en.md) | Chinese version: [README.md](README.md)
 
 **A dynamic expression and non-linear flow engine for Object Pascal, with a lexer/parser, OpCode runtime, vector and matrix evaluation, sequence scripts and async callback pool, compatible with Lazarus/FPC and Delphi, MIT licensed.**
 
